@@ -56,14 +56,14 @@
 </nav>
 
 <h1>Cosmetic Ingredient Regulations by Country</h1>
-<p class="meta">10 countries · 30,960 regulation records · Updated April 2026</p>
+<p class="meta">10 countries · 31,191 regulation records compiled by MFDS, with corrections · Updated November 2026</p>
 
 <p>The same cosmetic ingredient can be prohibited in one country, restricted in another, and completely unregulated in a third. This page breaks down what regulatory data is available for each of the 10 countries covered by the K-Beauty Cosmetic Ingredients API.</p>
 
 <h2>Coverage Overview</h2>
 <table>
     <tr><th>Country / Region</th><th>Regulatory Agency</th><th>Data Types</th></tr>
-    <tr><td>🇰🇷 Korea</td><td>MFDS (식약처)</td><td>Full ingredient DB (21,796) + prohibited + restricted + concentration limits</td></tr>
+    <tr><td>🇰🇷 Korea</td><td>MFDS (식약처)</td><td>Ingredient dictionary (21,796, compiled in March 2026) + prohibited + restricted + concentration limits</td></tr>
     <tr><td>🇪🇺 EU</td><td>European Commission / SCCS</td><td>Annex II (prohibited) + Annex III (restricted) + concentration limits + product-type restrictions + labeling requirements</td></tr>
     <tr><td>🇨🇳 China</td><td>NMPA</td><td>Prohibited + restricted + concentration limits</td></tr>
     <tr><td>🇯🇵 Japan</td><td>MHLW (厚生労働省)</td><td>Restricted substances + concentration limits per 100g</td></tr>
@@ -79,12 +79,12 @@
 
 <div class="country-section">
 <h3>🇰🇷 Korea — The Base Dataset</h3>
-<p>Korea is the foundation of this API. The MFDS ingredient database (nedrug.mfds.go.kr) contains 21,796 cosmetic ingredients with Korean names, INCI names, CAS numbers, purposes, and regulatory classifications. Every ingredient has a <code>regulation_status</code> field: Prohibited (172+), Restricted (1,046+), or Not Listed (20,000+). For restricted ingredients, Korean-specific concentration limits and product-type conditions are provided in full.</p>
+<p>Korea is the foundation of this API. Our ingredient dictionary of 21,796 cosmetic ingredients (Korean names, INCI names, CAS numbers and purposes) was compiled in March 2026. Every ingredient also has a <code>regulation_status</code> field, calculated from the regulatory records: Prohibited (120), Restricted (962), Restricted / Prohibited (281), or Not Listed (20,433), as of November 2026. For restricted ingredients, Korean-specific concentration limits and product-type conditions are provided in full.</p>
 </div>
 
 <div class="country-section">
 <h3>🇪🇺 EU — The Most Comprehensive Regulation</h3>
-<p>The EU Cosmetics Regulation (EC 1223/2009) is the most detailed regulatory framework in the database. It includes Annex II (1,700+ prohibited), Annex III (300+ restricted with conditions), plus allergen labeling requirements for 80+ fragrance allergens (expanded from 26 in 2023). EU data includes product-type restrictions, maximum concentrations, age restrictions, and required warning labels. See <a href="../k-beauty-regulations-vs-eu-cosmetics.html">Korea vs EU comparison</a>.</p>
+<p>The EU Cosmetics Regulation (EC 1223/2009) is the most detailed regulatory framework in the database. It includes Annex II (prohibited substances), Annex III (substances restricted with conditions), plus allergen labeling requirements for 80+ fragrance allergens (expanded from 26 in 2023). EU data includes product-type restrictions, maximum concentrations, age restrictions, and required warning labels. See <a href="../k-beauty-regulations-vs-eu-cosmetics.html">Korea vs EU comparison</a>.</p>
 </div>
 
 <div class="country-section">
@@ -143,7 +143,7 @@
 
 <footer>
   <p><em>Regulatory reference data only. Does not constitute legal, compliance, or safety advice. Verify with official sources before making compliance decisions.</em></p>
-  <p>K-Beauty Cosmetic Ingredients API &mdash; Data from Ministry of Food and Drug Safety (MFDS, <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a>) and European Commission CosIng Database (<a href="https://ec.europa.eu/growth/tools-databases/cosing/reference/annexes">CosIng Annexes</a>)</p>
+  <p>K-Beauty Cosmetic Ingredients API &mdash; Ingredient records compiled in March 2026. Regulatory data from the Ministry of Food and Drug Safety (MFDS, <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a>, <a href="https://www.data.go.kr/data/15111772/openapi.do">data.go.kr dataset 15111772</a>), compiled by MFDS for Korea and nine export markets. For Korea, the EU and the US, entries marked as corrections come from official legal texts (MFDS notices, <a href="https://eur-lex.europa.eu">EUR-Lex</a> &copy; European Union, US FDA OTC monograph orders). The other seven markets are shown as MFDS compiles them.</p>
     <p><a href="https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients">RapidAPI</a> · <a href="https://github.com/han-tagg/Korean-cosmetic-ingredients-api">GitHub</a> · <a href="../faq.html">FAQ</a></p>
 </footer>
 

@@ -22,7 +22,7 @@
                 "name": "What cosmetic ingredients are banned in Korea?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Korea's MFDS (Ministry of Food and Drug Safety) prohibits 172+ cosmetic ingredients. These include substances classified as dangerous or insufficiently tested for cosmetic use. The full list can be queried via the K-Beauty Cosmetic Ingredients API using the /v1/ingredient/status?s=Prohibited endpoint."
+                    "text": "Korea's MFDS (Ministry of Food and Drug Safety) keeps a list of ingredients that cannot be used in cosmetics (Annex 1 of its Regulation on Safety Standards for Cosmetics). These include substances classified as dangerous or insufficiently tested for cosmetic use. The full list can be queried via the K-Beauty Cosmetic Ingredients API using the /v1/ingredient/status?s=Prohibited endpoint."
                 }
             },
             {
@@ -38,7 +38,7 @@
                 "name": "What data sources does the K-Beauty API use?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "MFDS (Ministry of Food and Drug Safety, nedrug.mfds.go.kr) is the Korean government regulatory agency that sets and enforces cosmetic ingredient regulations, and maintains the master list of 21,796 ingredients with INCI names, CAS numbers, purposes, and regulatory classifications. EU regulatory data comes from the European Commission CosIng Database. The K-Beauty API combines data from both sources."
+                    "text": "The 21,796 ingredient records (Korean and INCI names, CAS and EC numbers, definitions and purposes) were compiled in March 2026. Regulatory entries for all 10 markets, including the EU, come from the restriction data that MFDS (Ministry of Food and Drug Safety, nedrug.mfds.go.kr) compiles for Korea and nine export markets. Where that data has not caught up with a new rule, we add corrections from the official legal texts for Korea, the EU and the US (MFDS notices, EUR-Lex, US FDA OTC monograph orders). API responses mark them with record_source \"correction\" and cite the legal basis. The EU CosIng database is used to check the EU entries, not as a data source."
                 }
             },
             {
@@ -46,7 +46,7 @@
                 "name": "How do Korean cosmetic regulations compare to EU?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Korea and the EU share a similar regulatory framework but differ significantly in specific ingredient decisions. The EU bans 1,700+ substances (Annex II) compared to Korea's 172+. However, Korea has stricter age restrictions for some ingredients — for example, Salicylic Acid is prohibited for children under 13 in Korea versus under 3 in the EU. Some ingredients like Isobutylparaben are banned in the EU but allowed in Korea at 0.4%. See our detailed comparison page for more."
+                    "text": "Korea and the EU share a similar regulatory framework but differ significantly in specific ingredient decisions. Korea has stricter age restrictions for some ingredients — for example, Salicylic Acid is prohibited for children under 13 in Korea versus under 3 in the EU. Some ingredients like Isobutylparaben are banned in the EU but allowed in Korea at 0.4%. See our detailed comparison page for more."
                 }
             },
             {
@@ -70,7 +70,7 @@
                 "name": "How often do Korean cosmetic regulations change?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "MFDS typically updates its cosmetic ingredient regulations several times per year. The K-Beauty API monitors source data weekly using automated compliance checking, and the database is updated whenever MFDS publishes changes. EU CosIng data is also monitored weekly for Annex II through VI changes."
+                    "text": "MFDS amends Korea's cosmetic safety standards several times a year, but the restriction data it compiles is updated on a separate schedule and can lag behind. We check the MFDS data for changes every day and merge them automatically. Each week we also watch the official Korean, EU and US sources for new rules, and add corrections from the legal texts when the MFDS data has not caught up. The /v1/stats endpoint shows, for each market, whether corrections are included and when it was last checked against the official texts. Ingredient records are not updated automatically; they reflect the March 2026 collection."
                 }
             },
             {
@@ -126,7 +126,7 @@
 
 <div class="faq-item">
     <h2>What cosmetic ingredients are banned in Korea?</h2>
-    <p>Korea's MFDS (Ministry of Food and Drug Safety) prohibits 172+ cosmetic ingredients. These include substances classified as dangerous or insufficiently tested for cosmetic use. The full list can be queried via the API using <code>/v1/ingredient/status?s=Prohibited</code>.</p>
+    <p>Korea's MFDS (Ministry of Food and Drug Safety) keeps a list of ingredients that cannot be used in cosmetics (Annex 1 of its Regulation on Safety Standards for Cosmetics). These include substances classified as dangerous or insufficiently tested for cosmetic use. The full list can be queried via the API using <code>/v1/ingredient/status?s=Prohibited</code>.</p>
 </div>
 
 <div class="faq-item">
@@ -136,12 +136,12 @@
 
 <div class="faq-item">
     <h2>What data sources does the K-Beauty API use?</h2>
-    <p>MFDS (Ministry of Food and Drug Safety, nedrug.mfds.go.kr) is the Korean government regulatory agency that sets and enforces cosmetic ingredient regulations, and maintains the master list of 21,796 ingredients with INCI names, CAS numbers, and regulatory classifications. EU regulatory data comes from the European Commission CosIng Database. The <a href="./">K-Beauty API</a> combines data from both sources.</p>
+    <p>The 21,796 ingredient records (Korean and INCI names, CAS and EC numbers, definitions and purposes) were compiled in March 2026. Regulatory entries for all 10 markets, including the EU, come from the restriction data that MFDS (Ministry of Food and Drug Safety, nedrug.mfds.go.kr) compiles for Korea and nine export markets. Where that data has not caught up with a new rule, we add corrections from the official legal texts for Korea, the EU and the US (MFDS notices, EUR-Lex, US FDA OTC monograph orders). API responses mark them with record_source "correction" and cite the legal basis. The EU CosIng database is used to check the EU entries, not as a data source.</p>
 </div>
 
 <div class="faq-item">
     <h2>How do Korean cosmetic regulations compare to EU?</h2>
-    <p>Korea and the EU share a similar regulatory framework but differ in specific ingredient decisions. The EU bans 1,700+ substances compared to Korea's 172+. However, Korea has stricter age restrictions for some ingredients — <a href="./regulations/salicylic-acid.html">Salicylic Acid</a> is prohibited for children under 13 in Korea versus under 3 in the EU. Some ingredients like <a href="./regulations/parabens.html">Isobutylparaben</a> are banned in the EU but allowed in Korea. See our <a href="./k-beauty-regulations-vs-eu-cosmetics.html">detailed comparison</a>.</p>
+    <p>Korea and the EU share a similar regulatory framework but differ in specific ingredient decisions. Korea has stricter age restrictions for some ingredients — <a href="./regulations/salicylic-acid.html">Salicylic Acid</a> is prohibited for children under 13 in Korea versus under 3 in the EU. Some ingredients like <a href="./regulations/parabens.html">Isobutylparaben</a> are banned in the EU but allowed in Korea. See our <a href="./k-beauty-regulations-vs-eu-cosmetics.html">detailed comparison</a>.</p>
 </div>
 
 <div class="faq-item">
@@ -156,7 +156,7 @@
 
 <div class="faq-item">
     <h2>How often do Korean cosmetic regulations change?</h2>
-    <p>MFDS typically updates its cosmetic ingredient regulations several times per year. The API monitors source data weekly using automated compliance checking, and the database is updated whenever MFDS or EU CosIng publishes changes.</p>
+    <p>MFDS amends Korea's cosmetic safety standards several times a year, but the restriction data it compiles is updated on a separate schedule and can lag behind. We check the MFDS data for changes every day and merge them automatically. Each week we also watch the official Korean, EU and US sources for new rules, and add corrections from the legal texts when the MFDS data has not caught up. The /v1/stats endpoint shows, for each market, whether corrections are included and when it was last checked against the official texts. Ingredient records are not updated automatically; they reflect the March 2026 collection.</p>
 </div>
 
 <div class="faq-item">
@@ -171,7 +171,7 @@
 
 <footer>
   <p><em>Regulatory reference data only. Does not constitute legal, compliance, or safety advice. Verify with official sources before making compliance decisions.</em></p>
-  <p>K-Beauty Cosmetic Ingredients API &mdash; Data from Ministry of Food and Drug Safety (MFDS, <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a>) and European Commission CosIng Database (<a href="https://ec.europa.eu/growth/tools-databases/cosing/reference/annexes">CosIng Annexes</a>)</p>
+  <p>K-Beauty Cosmetic Ingredients API &mdash; Ingredient records compiled in March 2026. Regulatory data from the Ministry of Food and Drug Safety (MFDS, <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a>, <a href="https://www.data.go.kr/data/15111772/openapi.do">data.go.kr dataset 15111772</a>), compiled by MFDS for Korea and nine export markets. For Korea, the EU and the US, entries marked as corrections come from official legal texts (MFDS notices, <a href="https://eur-lex.europa.eu">EUR-Lex</a> &copy; European Union, US FDA OTC monograph orders). The other seven markets are shown as MFDS compiles them.</p>
     <p><a href="https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients">RapidAPI</a> · <a href="https://github.com/han-tagg/Korean-cosmetic-ingredients-api">GitHub</a> · <a href="./faq.html">FAQ</a></p>
 </footer>
 
