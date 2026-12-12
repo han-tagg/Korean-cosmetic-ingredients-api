@@ -195,7 +195,7 @@ curl "https://k-beauty-cosmetic-ingredients.p.rapidapi.com/v1/ingredient/9/regul
       "inci_name": "Retinol",
       "kr_name": "레티놀",
       "cas_numbers": "11103-57-4, 68-26-8",
-      "purposes": "피부컨디셔닝제(기타)",
+      "purposes": "SKIN CONDITIONING - MISCELLANEOUS",
       "regulation_status": "Restricted"
     }
   ]
@@ -273,7 +273,6 @@ curl "https://k-beauty-cosmetic-ingredients.p.rapidapi.com/v1/ingredient/9/regul
 | **Restriction Limits** | ❌ | ✅ | ✅ | ✅ |
 | **Regulation Countries** | Market count only | KR, EU, CN, US, JP, ASEAN (6), 300 ingredients/mo | Same 6, no ingredient limit | All 10 |
 | **Detailed Conditions** | ❌ | ❌ | ✅ | ✅ |
-| **Regulatory Notes** | ❌ | ❌ | ✅ | ✅ |
 | **Origin Definitions** | ❌ | ❌ | ✅ | ✅ |
 
 ---
