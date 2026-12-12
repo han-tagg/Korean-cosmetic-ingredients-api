@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>K-Beauty Cosmetic Ingredients API — Global Regulation Database for 10 Countries</title>
-    <meta name="description" content="Access 21,796 Korean cosmetic ingredients with regulatory compliance data across 10 countries. Compare ingredient regulations for Korea, EU, China, Japan, ASEAN, and more via a single API.">
+    <meta name="description" content="Access 21,692 Korean cosmetic ingredients with regulatory compliance data across 10 countries. Compare ingredient regulations for Korea, EU, China, Japan, ASEAN, and more via a single API.">
     <meta name="keywords" content="cosmetic ingredients API, K-beauty regulation, cosmetic compliance, INCI database, CAS number lookup, MFDS Korea, EU CosIng, cosmetic ingredient regulation">
     <link rel="canonical" href="https://han-tagg.github.io/Korean-cosmetic-ingredients-api/">
 
     <!-- Open Graph -->
     <meta property="og:title" content="K-Beauty Cosmetic Ingredients API">
-    <meta property="og:description" content="21,796 ingredients. 10 countries. 31,191 regulation records. One API.">
+    <meta property="og:description" content="21,692 ingredients. 10 countries. 31,191 regulation records. One API.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://han-tagg.github.io/Korean-cosmetic-ingredients-api/">
 
@@ -21,7 +21,7 @@
         "@context": "https://schema.org",
         "@type": "WebAPI",
         "name": "K-Beauty Cosmetic Ingredients API",
-        "description": "A database of 21,796 Korean cosmetic ingredients with regulatory compliance data across 10 countries including Korea, EU, China, Japan, ASEAN, Canada, Brazil, Argentina, Taiwan, and USA.",
+        "description": "A database of 21,692 Korean cosmetic ingredients with regulatory compliance data across 10 countries including Korea, EU, China, Japan, ASEAN, Canada, Brazil, Argentina, Taiwan, and USA.",
         "url": "https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients",
         "provider": {
             "@type": "Organization",
@@ -35,7 +35,7 @@
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": "Global Cosmetic Ingredient Regulation Database",
-        "description": "Regulatory compliance data for 21,796 cosmetic ingredients across 10 countries. Ingredient records compiled in March 2026; 31,191 regulatory records compiled by MFDS (nedrug.mfds.go.kr), with corrections from official legal texts for Korea, the EU and the US.",
+        "description": "Regulatory compliance data for 21,692 cosmetic ingredients across 10 countries. Ingredient records from MFDS (data.go.kr dataset 15111774) and EU CosIng; 31,191 regulatory records compiled by MFDS (nedrug.mfds.go.kr), with corrections from official legal texts for Korea, the EU and the US.",
         "url": "https://han-tagg.github.io/Korean-cosmetic-ingredients-api/",
         "keywords": ["cosmetic regulation", "INCI", "CAS number", "K-beauty", "MFDS", "EU CosIng"],
         "creator": {"@type": "Organization", "name": "TAGG"},
@@ -185,7 +185,7 @@
 
 <div class="stats">
     <div class="stat-box">
-        <span class="stat-num">21,796</span>
+        <span class="stat-num">21,692</span>
         <span class="stat-label">Ingredients</span>
     </div>
     <div class="stat-box">
@@ -199,7 +199,7 @@
 </div>
 
 <h2>What is this?</h2>
-<p>A REST API that provides Korean cosmetic ingredient data with regulatory compliance information across 10 countries. Ingredient records were compiled in March 2026. Regulatory entries come from the restriction data MFDS (Korea's Ministry of Food and Drug Safety, nedrug.mfds.go.kr) compiles for Korea and nine export markets, with corrections from official legal texts for Korea, the EU and the US. Ingredient names are in English (INCI) and Korean. Regulatory text keeps the language of its source, so some entries are in Korean.</p>
+<p>A REST API that provides Korean cosmetic ingredient data with regulatory compliance information across 10 countries. Ingredient records come from Korea's Ministry of Food and Drug Safety (MFDS, data.go.kr dataset 15111774) for Korean and INCI names, definitions and synonyms, and from the European Commission CosIng database (&copy; European Union, CC BY 4.0) for EC numbers and functions. CAS numbers come mainly from these two sources: MFDS first, with CosIng filling in where the MFDS data has none. Regulatory entries come from the restriction data MFDS (Korea's Ministry of Food and Drug Safety, nedrug.mfds.go.kr) compiles for Korea and nine export markets, with corrections from official legal texts for Korea, the EU and the US. Ingredient names are in English (INCI) and Korean. Regulatory text keeps the language of its source, so some entries are in Korean.</p>
 <p>If you're formulating cosmetics for global markets or doing regulatory compliance work, this saves you from digging through government sites in languages you don't read.</p>
 
 <h2>Countries Covered</h2>
@@ -271,7 +271,7 @@
 </ul>
 
 <h2>Data Sources</h2>
-<p>Ingredient records (Korean and INCI names, CAS and EC numbers, definitions and purposes) were compiled in March 2026. Regulatory entries for all 10 markets come from the cosmetic ingredient restriction data that MFDS compiles for Korea and nine export markets. MFDS updates that data on its own schedule and it can lag behind new rules, so for Korea, the EU and the US we add corrections from the official legal texts. API responses mark them with <code>record_source: "correction"</code> and cite the legal basis. The other seven markets are shown as MFDS compiles them. We check the MFDS data for changes every day and watch the official Korean, EU and US sources every week. The EU CosIng database is used to check EU entries, not as a data source.</p>
+<p>Ingredient records come from Korea's Ministry of Food and Drug Safety (MFDS, data.go.kr dataset 15111774) for Korean and INCI names, definitions and synonyms, and from the European Commission CosIng database (&copy; European Union, CC BY 4.0) for EC numbers and functions. CAS numbers come mainly from these two sources: MFDS first, with CosIng filling in where the MFDS data has none. Regulatory entries for all 10 markets come from the cosmetic ingredient restriction data that MFDS compiles for Korea and nine export markets. MFDS updates that data on its own schedule and it can lag behind new rules, so for Korea, the EU and the US we add corrections from the official legal texts. API responses mark them with <code>record_source: "correction"</code> and cite the legal basis. The other seven markets are shown as MFDS compiles them. We check the MFDS data for changes every day and watch the official Korean, EU and US sources every week. EU regulatory entries still come from the MFDS data. CosIng is used only for ingredient records: EC numbers, functions, and CAS numbers the MFDS data lacks. Changes to CosIng data: only the CAS number, EC number and function fields are used. Values are matched to our ingredient records by INCI name, split into single values and joined with commas. For CAS numbers, MFDS values are used first and CosIng values fill the rest. Function names are kept as CosIng spells them. Ingredient records are not updated automatically; MFDS and CosIng data as of November 2026.</p>
 
 <h2>Links</h2>
 <p>
@@ -282,7 +282,7 @@
 
 <footer>
   <p><em>Regulatory reference data only. Does not constitute legal, compliance, or safety advice. Verify with official sources before making compliance decisions.</em></p>
-  <p>K-Beauty Cosmetic Ingredients API &mdash; Ingredient records compiled in March 2026. Regulatory data from the Ministry of Food and Drug Safety (MFDS, <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a>, <a href="https://www.data.go.kr/data/15111772/openapi.do">data.go.kr dataset 15111772</a>), compiled by MFDS for Korea and nine export markets. For Korea, the EU and the US, entries marked as corrections come from official legal texts (MFDS notices, <a href="https://eur-lex.europa.eu">EUR-Lex</a> &copy; European Union, US FDA OTC monograph orders). The other seven markets are shown as MFDS compiles them.</p>
+  <p>K-Beauty Cosmetic Ingredients API &mdash; Ingredient and regulatory data from the Ministry of Food and Drug Safety (MFDS): ingredient names, definitions, synonyms and CAS numbers from <a href="https://www.data.go.kr/data/15111774/openapi.do">data.go.kr dataset 15111774</a>; regulatory data from <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a> and <a href="https://www.data.go.kr/data/15111772/openapi.do">data.go.kr dataset 15111772</a>, compiled by MFDS for Korea and nine export markets. EC numbers and functions from the European Commission <a href="https://ec.europa.eu/growth/tools-databases/cosing/">CosIng</a> database (&copy; European Union, CC BY 4.0), which also fills in CAS numbers missing from the MFDS data. For Korea, the EU and the US, entries marked as corrections come from official legal texts (MFDS notices, <a href="https://eur-lex.europa.eu">EUR-Lex</a> &copy; European Union, US FDA OTC monograph orders). The other seven markets are shown as MFDS compiles them.</p>
     <p><a href="https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients">RapidAPI</a> · <a href="https://github.com/han-tagg/Korean-cosmetic-ingredients-api">GitHub</a> · <a href="./faq.html">FAQ</a></p>
 </footer>
 

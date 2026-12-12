@@ -63,7 +63,7 @@
 <h2>Coverage Overview</h2>
 <table>
     <tr><th>Country / Region</th><th>Regulatory Agency</th><th>Data Types</th></tr>
-    <tr><td>🇰🇷 Korea</td><td>MFDS (식약처)</td><td>Ingredient dictionary (21,796, compiled in March 2026) + prohibited + restricted + concentration limits</td></tr>
+    <tr><td>🇰🇷 Korea</td><td>MFDS (식약처)</td><td>Ingredient dictionary (21,692, from MFDS dataset 15111774 and EU CosIng) + prohibited + restricted + concentration limits</td></tr>
     <tr><td>🇪🇺 EU</td><td>European Commission / SCCS</td><td>Annex II (prohibited) + Annex III (restricted) + concentration limits + product-type restrictions + labeling requirements</td></tr>
     <tr><td>🇨🇳 China</td><td>NMPA</td><td>Prohibited + restricted + concentration limits</td></tr>
     <tr><td>🇯🇵 Japan</td><td>MHLW (厚生労働省)</td><td>Restricted substances + concentration limits per 100g</td></tr>
@@ -79,7 +79,7 @@
 
 <div class="country-section">
 <h3>🇰🇷 Korea — The Base Dataset</h3>
-<p>Korea is the foundation of this API. Our ingredient dictionary of 21,796 cosmetic ingredients (Korean names, INCI names, CAS numbers and purposes) was compiled in March 2026. Every ingredient also has a <code>regulation_status</code> field, calculated from the regulatory records: Prohibited (120), Restricted (962), Restricted / Prohibited (281), or Not Listed (20,433), as of November 2026. For restricted ingredients, Korean-specific concentration limits and product-type conditions are provided in full.</p>
+<p>Korea is the foundation of this API. Our ingredient dictionary of 21,692 cosmetic ingredients takes Korean names, INCI names and definitions from MFDS (data.go.kr dataset 15111774) and EC numbers and functions from EU CosIng, with CAS numbers from MFDS first and from CosIng where MFDS has none. Every ingredient also has a <code>regulation_status</code> field, calculated from the regulatory records: Prohibited (118), Restricted (943), Restricted / Prohibited (313), or Not Listed (20,318), as of December 2026. For restricted ingredients, Korean-specific concentration limits and product-type conditions are provided in full.</p>
 </div>
 
 <div class="country-section">
@@ -143,7 +143,7 @@
 
 <footer>
   <p><em>Regulatory reference data only. Does not constitute legal, compliance, or safety advice. Verify with official sources before making compliance decisions.</em></p>
-  <p>K-Beauty Cosmetic Ingredients API &mdash; Ingredient records compiled in March 2026. Regulatory data from the Ministry of Food and Drug Safety (MFDS, <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a>, <a href="https://www.data.go.kr/data/15111772/openapi.do">data.go.kr dataset 15111772</a>), compiled by MFDS for Korea and nine export markets. For Korea, the EU and the US, entries marked as corrections come from official legal texts (MFDS notices, <a href="https://eur-lex.europa.eu">EUR-Lex</a> &copy; European Union, US FDA OTC monograph orders). The other seven markets are shown as MFDS compiles them.</p>
+  <p>K-Beauty Cosmetic Ingredients API &mdash; Ingredient and regulatory data from the Ministry of Food and Drug Safety (MFDS): ingredient names, definitions, synonyms and CAS numbers from <a href="https://www.data.go.kr/data/15111774/openapi.do">data.go.kr dataset 15111774</a>; regulatory data from <a href="https://nedrug.mfds.go.kr">nedrug.mfds.go.kr</a> and <a href="https://www.data.go.kr/data/15111772/openapi.do">data.go.kr dataset 15111772</a>, compiled by MFDS for Korea and nine export markets. EC numbers and functions from the European Commission <a href="https://ec.europa.eu/growth/tools-databases/cosing/">CosIng</a> database (&copy; European Union, CC BY 4.0), which also fills in CAS numbers missing from the MFDS data. For Korea, the EU and the US, entries marked as corrections come from official legal texts (MFDS notices, <a href="https://eur-lex.europa.eu">EUR-Lex</a> &copy; European Union, US FDA OTC monograph orders). The other seven markets are shown as MFDS compiles them.</p>
     <p><a href="https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients">RapidAPI</a> · <a href="https://github.com/han-tagg/Korean-cosmetic-ingredients-api">GitHub</a> · <a href="../faq.html">FAQ</a></p>
 </footer>
 
