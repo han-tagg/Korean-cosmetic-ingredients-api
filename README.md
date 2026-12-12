@@ -1,13 +1,13 @@
 # Korean-cosmetic-ingredients-api
-REST API for Korean Cosmetic Ingredients & Global Regulation Data (INCI, MFDS, KCIA)
+REST API for Korean Cosmetic Ingredients & Global Regulation Data (INCI, MFDS, EU CosIng)
 
 # 🇰🇷 K-Beauty Cosmetic Ingredients API
 
-> Access **21,796 Korean cosmetic ingredients** and **30,960 regulation records across 10 countries** with INCI names, CAS numbers, Korean translations, and regulatory compliance data from official government sources.
+> Access **21,692 Korean cosmetic ingredients** and **31,891 regulation records across 10 countries** with INCI names, CAS numbers, Korean translations, and regulatory compliance data from official government sources.
 
 [![Available on RapidAPI](https://img.shields.io/badge/RapidAPI-Available-0055DA?style=for-the-badge&logo=rapidapi)](https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients)
 [![API Status](https://img.shields.io/badge/Status-Online-brightgreen?style=for-the-badge)]()
-[![API Version](https://img.shields.io/badge/Version-3.0.0-blue?style=for-the-badge)]()
+[![API Version](https://img.shields.io/badge/Version-3.7.0-blue?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-Commercial-orange?style=for-the-badge)]()
 
 ---
@@ -27,23 +27,24 @@ We've compiled and translated cosmetic ingredient data from official government 
 
 | Source | Description | Data |
 |--------|-------------|------|
-| **KCIA** | Korea Cosmetic Industry Association | 21,796 ingredient names, CAS/EC numbers, purposes |
-| **MFDS** | Ministry of Food and Drug Safety | 30,960 regulation records across 10 countries |
+| **MFDS** | Ministry of Food and Drug Safety, data.go.kr dataset 15111774 | 21,692 ingredient records: Korean and INCI names, definitions, synonyms, CAS numbers |
+| **EU CosIng** | European Commission (© European Union, CC BY 4.0) | EC numbers, functions, and CAS numbers missing from the MFDS data |
+| **MFDS** | Ministry of Food and Drug Safety | 31,891 regulation records across 10 countries |
 
 ### 🌍 Countries Covered
 
 | Country | Regulation Records |
 |---------|-------------------|
-| EU | 5,301 |
-| ASEAN | 4,843 |
-| China | 4,145 |
-| South Korea | 4,046 |
-| Brazil | 4,022 |
-| Argentina | 4,022 |
-| Taiwan | 2,137 |
-| Canada | 1,947 |
-| Japan | 386 |
-| USA | 111 |
+| EU | 5,431 |
+| ASEAN | 4,910 |
+| China | 4,201 |
+| South Korea | 4,282 |
+| Brazil | 4,206 |
+| Argentina | 4,206 |
+| Taiwan | 2,193 |
+| Canada | 1,963 |
+| Japan | 387 |
+| USA | 112 |
 
 ---
 
@@ -108,9 +109,8 @@ We provide **official regulatory data** that businesses actually need:
 ### Official Government Sources
 
 No AI guesswork. No estimated scores. Direct from:
-- **MFDS** (Ministry of Food and Drug Safety) — Korea's FDA equivalent
-- **KCIA** (Korea Cosmetic Industry Association) — Industry standard names
-- **CosIng-verified** — EU regulation data cross-checked against EU official database (89.4% match rate, 99.2% type accuracy)
+- **MFDS** (Ministry of Food and Drug Safety) — Korea's FDA equivalent. Regulatory data for Korea and nine export markets as compiled by MFDS (nedrug.mfds.go.kr and data.go.kr dataset 15111772), with corrections from official legal texts for Korea, the EU and the US. Ingredient records from MFDS (data.go.kr dataset 15111774) and the European Commission CosIng database (© European Union, CC BY 4.0).
+- **EU CosIng** — EU regulatory entries still come from the MFDS data. CosIng is used only for ingredient records: EC numbers, functions, and CAS numbers the MFDS data lacks.
 
 ---
 
@@ -301,23 +301,24 @@ Explore ingredient options filtered by regulatory status across countries. Find 
 
 | Metric | Value |
 |--------|-------|
-| Total Ingredients | 21,796 |
-| Regulation Records | 30,960 |
+| Total Ingredients | 21,692 |
+| Regulation Records | 31,891 |
 | Countries Covered | 10 |
-| Prohibited Ingredients | 172 |
-| Restricted Ingredients | 1,046 |
-| Not Listed | 20,301 |
-| Data Sources | KCIA, MFDS |
+| Prohibited Ingredients | 118 |
+| Restricted Ingredients | 943 |
+| Restricted / Prohibited Ingredients | 313 |
+| Not Listed | 20,318 |
+| Data Sources | MFDS, EU CosIng |
 | Languages | English, Korean |
-| Update Frequency | Monthly |
-| API Version | 3.0.0 |
+| Update Frequency | Regulatory data: checked daily against the MFDS source. Ingredient records: not updated automatically |
+| API Version | 3.7.0 |
 
 ---
 
 ## 🔗 Links
 
 - **API on RapidAPI:** [K-Beauty Cosmetic Ingredients](https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients)
-- **Dev.to Blog:** [I Built an API for 21,000+ Korean Cosmetic Ingredients](https://dev.to/tagg_dev/i-built-an-api-for-21000-korean-cosmetic-ingredients-heres-why-5bao)
+- **Blog:** [Decoded Korea](https://www.decodedkorea.org)
 - **Support:** Contact via RapidAPI messaging
 
 ---
@@ -326,11 +327,12 @@ Explore ingredient options filtered by regulatory status across countries. Find 
 
 This API provides data for **reference purposes only**. It is not legal or regulatory advice.
 
-- Data is sourced from KCIA and MFDS (Korean government agencies)
+- Data is sourced from MFDS (Korea's Ministry of Food and Drug Safety) and the European Commission CosIng database
 - International regulation data is provided as reference and may not reflect the latest updates from each country's regulatory body
 - Regulatory classification may vary by product type and usage context
 - Always verify with official regulatory publications before making compliance decisions
 - The provider is not liable for errors or damages arising from use of this data
+- Changes to CosIng data: only the CAS number, EC number and function fields are used. Values are matched to our ingredient records by INCI name, split into single values and joined with commas. For CAS numbers, MFDS values are used first and CosIng values fill the rest. Function names are kept as CosIng spells them.
 
 ---
 
@@ -345,7 +347,7 @@ This API provides data for **reference purposes only**. It is not legal or regul
 
 ## 🏷️ Keywords
 
-`k-beauty` `Korean-cosmetics` `cosmetic-ingredients` `cosmetic-regulations` `inci` `cas-number` `skincare` `beauty-api` `ingredient-database` `cosmetic-compliance` `kcia` `mfds` `eu-cosmetics` `cosmetic-formulation` `regulatory-data` `global-cosmetic-regulation` `ingredient-safety` `cosmetic-restriction`
+`k-beauty` `Korean-cosmetics` `cosmetic-ingredients` `cosmetic-regulations` `inci` `cas-number` `skincare` `beauty-api` `ingredient-database` `cosmetic-compliance` `cosing` `mfds` `eu-cosmetics` `cosmetic-formulation` `regulatory-data` `global-cosmetic-regulation` `ingredient-safety` `cosmetic-restriction`
 
 ---
 
