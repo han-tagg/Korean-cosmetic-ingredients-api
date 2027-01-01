@@ -3,11 +3,11 @@ REST API for Korean Cosmetic Ingredients & Global Regulation Data (INCI, MFDS, E
 
 # 🇰🇷 K-Beauty Cosmetic Ingredients API
 
-> Access **21,692 Korean cosmetic ingredients** and **31,891 regulation records across 10 countries** with INCI names, CAS numbers, Korean translations, and regulatory compliance data from official government sources.
+> Access **21,692 Korean cosmetic ingredients** and **more than 31,000 regulation records across 10 countries** with INCI names, CAS numbers, Korean translations, and regulatory compliance data from official government sources.
 
 [![Available on RapidAPI](https://img.shields.io/badge/RapidAPI-Available-0055DA?style=for-the-badge&logo=rapidapi)](https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients)
 [![API Status](https://img.shields.io/badge/Status-Online-brightgreen?style=for-the-badge)]()
-[![API Version](https://img.shields.io/badge/Version-3.7.0-blue?style=for-the-badge)]()
+[![API Version](https://img.shields.io/badge/Version-3.7.1-blue?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-Commercial-orange?style=for-the-badge)]()
 
 ---
@@ -29,20 +29,20 @@ We've compiled and translated cosmetic ingredient data from official government 
 |--------|-------------|------|
 | **MFDS** | Ministry of Food and Drug Safety, data.go.kr dataset 15111774 | 21,692 ingredient records: Korean and INCI names, definitions, synonyms, CAS numbers |
 | **EU CosIng** | European Commission (© European Union, CC BY 4.0) | EC numbers, functions, and CAS numbers missing from the MFDS data |
-| **MFDS** | Ministry of Food and Drug Safety | 31,891 regulation records across 10 countries |
+| **MFDS** | Ministry of Food and Drug Safety | 31,000+ regulation records across 10 countries |
 
 ### 🌍 Countries Covered
 
-| Country | Regulation Records |
+| Country | Regulation Records (as of January 2027) |
 |---------|-------------------|
-| EU | 5,431 |
-| ASEAN | 4,910 |
+| EU | 5,428 |
+| ASEAN | 4,907 |
 | China | 4,201 |
-| South Korea | 4,282 |
-| Brazil | 4,206 |
-| Argentina | 4,206 |
-| Taiwan | 2,193 |
-| Canada | 1,963 |
+| South Korea | 4,281 |
+| Brazil | 4,186 |
+| Argentina | 4,188 |
+| Taiwan | 2,192 |
+| Canada | 1,962 |
 | Japan | 387 |
 | USA | 112 |
 
@@ -298,19 +298,19 @@ Explore ingredient options filtered by regulatory status across countries. Find 
 
 ## 📊 Database Statistics
 
-| Metric | Value |
+| Metric | Value (as of January 2027) |
 |--------|-------|
 | Total Ingredients | 21,692 |
-| Regulation Records | 31,891 |
+| Regulation Records | 31,000+ |
 | Countries Covered | 10 |
-| Prohibited Ingredients | 118 |
-| Restricted Ingredients | 943 |
-| Restricted / Prohibited Ingredients | 313 |
+| Prohibited Ingredients | 116 |
+| Restricted Ingredients | 927 |
+| Restricted / Prohibited Ingredients | 331 |
 | Not Listed | 20,318 |
 | Data Sources | MFDS, EU CosIng |
 | Languages | English, Korean |
 | Update Frequency | Regulatory data: checked daily against the MFDS source. Ingredient records: not updated automatically |
-| API Version | 3.7.0 |
+| API Version | 3.7.1 |
 
 ---
 
