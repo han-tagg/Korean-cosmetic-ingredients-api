@@ -58,53 +58,53 @@
 <h1>Cosmetic Ingredient Regulations by Country</h1>
 <p class="meta">10 countries · 31,000+ regulation records compiled by MFDS, with corrections · Updated January 2027</p>
 
-<p>The same cosmetic ingredient can be prohibited in one country, restricted in another, and completely unregulated in a third. This page breaks down what regulatory data is available for each of the 10 countries covered by the K-Beauty Cosmetic Ingredients API.</p>
+<p>The same cosmetic ingredient can be prohibited in one country, restricted in another, and completely unregulated in a third. This page breaks down what regulatory data is available for each of the 10 countries covered by the K-Beauty Cosmetic Ingredients API. The database holds more than 31,000 regulation records. About 6,900 of these records belong to ingredients in the dictionary and can be looked up by ingredient. Most of the rest are bans on substances that are not in the ingredient dictionary, such as asbestos.</p>
 
 <h2>Coverage Overview</h2>
 <table>
     <tr><th>Country / Region</th><th>Regulatory Agency</th><th>Data Types</th></tr>
     <tr><td>🇰🇷 Korea</td><td>MFDS (식약처)</td><td>Ingredient dictionary (21,692, from MFDS dataset 15111774 and EU CosIng) + prohibited + restricted + concentration limits</td></tr>
-    <tr><td>🇪🇺 EU</td><td>European Commission / SCCS</td><td>Annex II (prohibited) + Annex III (restricted) + concentration limits + product-type restrictions + labeling requirements</td></tr>
+    <tr><td>🇪🇺 EU</td><td>European Commission / SCCS</td><td>Annex II (prohibited) + Annex III (restricted) + Annex V (preservatives) + Annex VI (UV filters) + concentration limits + product-type restrictions + labeling requirements</td></tr>
     <tr><td>🇨🇳 China</td><td>NMPA</td><td>Prohibited + restricted + concentration limits</td></tr>
-    <tr><td>🇯🇵 Japan</td><td>MHLW (厚生労働省)</td><td>Restricted substances + concentration limits per 100g</td></tr>
-    <tr><td>🌏 ASEAN</td><td>ASEAN Cosmetic Directive</td><td>Prohibited + restricted (10 member states, with some national exceptions)</td></tr>
+    <tr><td>🇯🇵 Japan</td><td>MHLW (厚生労働省)</td><td>Prohibited + restricted substances + concentration limits per 100 g</td></tr>
+    <tr><td>🌏 ASEAN</td><td>ASEAN Cosmetic Directive</td><td>Prohibited + restricted (with some national exceptions)</td></tr>
     <tr><td>🇨🇦 Canada</td><td>Health Canada</td><td>Cosmetic Ingredient Hotlist + concentration limits + purity requirements</td></tr>
     <tr><td>🇧🇷 Brazil</td><td>ANVISA</td><td>Prohibited + restricted + concentration limits</td></tr>
     <tr><td>🇦🇷 Argentina</td><td>ANMAT</td><td>Prohibited + restricted + concentration limits</td></tr>
-    <tr><td>🇹🇼 Taiwan</td><td>TFDA</td><td>Restricted substances + preservative limits (follows strictest of EU/US/Japan)</td></tr>
-    <tr><td>🇺🇸 USA</td><td>FDA</td><td>Federal regulations + state-level bans (e.g., California)</td></tr>
+    <tr><td>🇹🇼 Taiwan</td><td>TFDA</td><td>Prohibited + restricted substances + its own table of permitted preservatives</td></tr>
+    <tr><td>🇺🇸 USA</td><td>FDA</td><td>Federal regulations only. State laws such as California's are not included</td></tr>
 </table>
 
 <h2>Country Highlights</h2>
 
 <div class="country-section">
 <h3>🇰🇷 Korea — The Base Dataset</h3>
-<p>Korea is the foundation of this API. Our ingredient dictionary of 21,692 cosmetic ingredients takes Korean names, INCI names and definitions from MFDS (data.go.kr dataset 15111774) and EC numbers and functions from EU CosIng, with CAS numbers from MFDS first and from CosIng where MFDS has none. Every ingredient also has a <code>regulation_status</code> field, calculated from the regulatory records: Prohibited (116), Restricted (927), Restricted / Prohibited (331), or Not Listed (20,318), as of January 2027. For restricted ingredients, Korean-specific concentration limits and product-type conditions are provided in full.</p>
+<p>Korea is the foundation of this API. Our ingredient dictionary of 21,692 cosmetic ingredients takes Korean names, INCI names and definitions from MFDS (data.go.kr dataset 15111774) and EC numbers and functions from EU CosIng, with CAS numbers from MFDS first and from CosIng where MFDS has none. Every ingredient also has a <code>regulation_status</code> field, calculated from the regulatory records of all 10 markets: Prohibited (116), Restricted (927), Restricted / Prohibited (331), or Not Listed (20,318), as of January 2027. Where Korea has an entry, its concentration limits and product conditions are included from the ULTRA plan.</p>
 </div>
 
 <div class="country-section">
 <h3>🇪🇺 EU — The Most Comprehensive Regulation</h3>
-<p>The EU Cosmetics Regulation (EC 1223/2009) is the most detailed regulatory framework in the database. It includes Annex II (prohibited substances), Annex III (substances restricted with conditions), plus allergen labeling requirements for 80+ fragrance allergens (expanded from 26 in 2023). EU data includes product-type restrictions, maximum concentrations, age restrictions, and required warning labels. See <a href="../k-beauty-regulations-vs-eu-cosmetics.html">Korea vs EU comparison</a>.</p>
+<p>The EU has more records than any other market in the database, 5,428 as of January 2027. They come from Annex II (prohibited substances), Annex III (restricted substances), Annex V (preservatives) and Annex VI (UV filters) of Regulation (EC) 1223/2009. Annex III includes labeling requirements for more than 80 fragrance allergens, up from 24 before Regulation (EU) 2023/1545. EU data includes product-type restrictions, maximum concentrations, age restrictions, and required warning labels. See <a href="../k-beauty-regulations-vs-eu-cosmetics.html">Korea vs EU comparison</a>.</p>
 </div>
 
 <div class="country-section">
-<h3>🇨🇳 China — Growing Regulation</h3>
-<p>China's NMPA has been rapidly expanding its cosmetic ingredient regulations, increasingly aligning with international standards while maintaining its own prohibited and restricted substance lists. Chinese data includes concentration limits and product-type restrictions, with both the Chinese original and English translations.</p>
+<h3>🇨🇳 China: New Limits in 2027 and 2028</h3>
+<p>China's NMPA keeps its prohibited and restricted lists in the Safety and Technical Standards for Cosmetics and updates them by notice. Notice No. 6 of 2026 added seven prohibited ingredients and changed several limits, with effect from January 2027 or January 2028. In our data, Chinese entries give ingredient names in English and conditions in Korean.</p>
 </div>
 
 <div class="country-section">
-<h3>🇯🇵 Japan — Unique Concentration System</h3>
-<p>Japan uses a distinctive regulation approach: limits are expressed as "grams per 100g of product" rather than percentages. Japan's limits can be surprisingly different — <a href="salicylic-acid.html">Salicylic Acid is limited to 0.2%</a> in Japan while most countries allow 2-3%. Japan also has no specific age restrictions for many ingredients that other countries restrict for children.</p>
+<h3>🇯🇵 Japan: Limits per 100 g</h3>
+<p>Japan's standard gives limits in grams per 100 g of product, which is the same number as a percentage. <a href="salicylic-acid.html">Salicylic acid is limited to 0.2%</a>, while the other eight markets with a limit allow 2 to 3% in at least some products. No Japanese entry in our data has an age restriction.</p>
 </div>
 
 <div class="country-section">
-<h3>🌏 ASEAN — 10 Countries, Mostly Aligned</h3>
-<p>The ASEAN Cosmetic Directive creates a common framework for 10 Southeast Asian nations. Regulation is largely aligned with the EU but with some national exceptions — for example, Indonesia has separate rules for certain preservatives. The API captures both the common ASEAN rules and noted exceptions.</p>
+<h3>🌏 ASEAN: One Directive With National Exceptions</h3>
+<p>The ASEAN Cosmetic Directive gives member states a common framework. Regulation is largely aligned with the EU but with some national exceptions — for example, Indonesia has separate rules for certain preservatives. The API captures both the common ASEAN rules and noted exceptions.</p>
 </div>
 
 <div class="country-section">
-<h3>🇨🇦 Canada — Unique Purity Requirements</h3>
-<p>Canada's Cosmetic Ingredient Hotlist includes concentration limits and unique requirements not found elsewhere. For example, <a href="salicylic-acid.html">Glycerin requires pharmaceutical-grade purity</a> for diethylene glycol impurities in oral and leave-on products — a manufacturing quality control requirement unique to Canada. <a href="triclosan.html">Triclosan</a> has dioxin impurity testing requirements.</p>
+<h3>🇨🇦 Canada: Purity Requirements</h3>
+<p>Canada's Cosmetic Ingredient Hotlist sets concentration limits and some purity requirements. Glycerin in oral and leave-on products has to meet pharmacopoeia specifications for diethylene glycol. Japan also limits diethylene glycol in glycerin, to 0.1 g per 100 g. For <a href="triclosan.html">triclosan</a> in oral products, the Hotlist sets dioxin limits.</p>
 </div>
 
 <div class="country-section">
@@ -113,18 +113,18 @@
 </div>
 
 <div class="country-section">
-<h3>🇹🇼 Taiwan — The "Strictest Standard" Approach</h3>
-<p>Taiwan's TFDA has a unique regulatory philosophy: when EU, US, and Japan standards differ, Taiwan adopts the strictest among them. This is explicitly stated in their regulations. For preservatives, if the EU limit is 0.14% and Japan's is 0.2%, Taiwan will apply 0.14%.</p>
+<h3>🇹🇼 Taiwan: Its Own Preservative Table</h3>
+<p>Taiwan's TFDA publishes its own table of permitted preservatives. A preservative that is not on the table but is allowed in the EU, the US or Japan can be used under their limits, and the strictest one applies when they differ. Propylparaben is on the table, with a limit of 0.14% combined with butylparaben.</p>
 </div>
 
 <h2>How the Same Ingredient Differs Across Countries</h2>
 <p>These articles demonstrate the regulatory fragmentation with real examples from the database:</p>
 <table>
     <tr><th>Ingredient</th><th>Key Difference</th></tr>
-    <tr><td><a href="salicylic-acid.html">Salicylic Acid</a></td><td>Japan 0.2% vs Korea 2-3%; age restriction under 13 (Korea) vs under 3 (EU)</td></tr>
+    <tr><td><a href="salicylic-acid.html">Salicylic Acid</a></td><td>0.2% in Japan, up to 3% in the EU and Korea. Korea's age rule covers children aged 13 or younger, the EU's children under 3</td></tr>
     <tr><td><a href="parabens.html">Parabens</a></td><td>Isobutylparaben banned in 5+ countries, allowed in Korea/Japan</td></tr>
-    <tr><td><a href="triclosan.html">Triclosan</a></td><td>Every country allows different product types at 0.3%</td></tr>
-    <tr><td><a href="linalool.html">Linalool</a></td><td>Only the EU requires allergen labeling; others don't regulate it</td></tr>
+    <tr><td><a href="triclosan.html">Triclosan</a></td><td>0.3% in eight markets, five of them with a list of allowed product types</td></tr>
+    <tr><td><a href="linalool.html">Linalool</a></td><td>Must be named on the label in the EU, Korea, Canada and Brazil above the same thresholds. Argentina adopted the same list in 2026</td></tr>
 </table>
 
 <h2>API Access by Tier</h2>
@@ -140,7 +140,7 @@
 <p>Related article: <a href="https://www.decodedkorea.org/2026/05/cosmetic-restrictions-10-countries-ranked.html">We Counted Cosmetic Restrictions in 10 Countries. The EU Has 5,301. The US Has 111.</a></p>
 
 <div class="cta">
-    <p>Query any ingredient against all 10 countries with a single API call: <a href="https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients">K-Beauty Cosmetic Ingredients API</a>.</p>
+    <p>On the MEGA plan, one API call returns an ingredient's entries in all 10 markets: <a href="https://rapidapi.com/han8212/api/k-beauty-cosmetic-ingredients">K-Beauty Cosmetic Ingredients API</a>.</p>
 </div>
 
 <footer>

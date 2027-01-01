@@ -67,7 +67,7 @@ We've compiled and translated cosmetic ingredient data from official government 
 - CAS numbers & EC numbers
 - Korean names (한글명)
 - Cosmetic purposes/functions
-- Regulatory status (Prohibited / Restricted / Not Listed)
+- Regulatory status calculated from all 10 markets: Prohibited, Restricted, Restricted / Prohibited or Not Listed
 - Restriction limits and conditions
 - MFDS classification
 - Origin definitions and regulatory notes
@@ -209,10 +209,11 @@ curl "https://k-beauty-cosmetic-ingredients.p.rapidapi.com/v1/ingredient/9/regul
   "ingredient": {
     "code": 9,
     "kr_name": "리날룰",
-    "inci_name": "Linalool"
+    "inci_name": "Linalool",
+    "regulation_status": "Restricted"
   },
   "count": 1,
-  "available_countries": ["한국", "EU"],
+  "available_countries": ["한국", "EU", "중국", "미국", "일본", "아세안"],
   "data": [
     {
       "country": "EU",
@@ -220,9 +221,15 @@ curl "https://k-beauty-cosmetic-ingredients.p.rapidapi.com/v1/ingredient/9/regul
       "notice_ingr_name": "1,6-Octadien-3-ol, 3,7-dimethyl-",
       "proviso": null,
       "limit_condition": null,
-      "source_type": "limit"
+      "source_type": "limit",
+      "country_code": "EU",
+      "record_source": "MFDS",
+      "legal_basis": null
     }
-  ]
+  ],
+  "result_status": "listed",
+  "markets_listed": ["EU"],
+  "markets_outside_plan": 2
 }
 ```
 
@@ -238,7 +245,7 @@ curl "https://k-beauty-cosmetic-ingredients.p.rapidapi.com/v1/ingredient/9/regul
 | `/v1/ingredient/cas?q=` | GET | Search by CAS number (starts with) | All |
 | `/v1/ingredient/kr?q=` | GET | Search by Korean name (starts with) | All |
 | `/v1/ingredient/search?q=&field=` | GET | Partial text search (contains) | PRO+ |
-| `/v1/ingredient/status?s=&page=` | GET | List by regulatory status | All |
+| `/v1/ingredient/status?s=&page=` | GET | List by regulatory status (all 10 markets combined) | All |
 | `/v1/ingredient/{code}` | GET | Get single ingredient by code | All |
 | `/v1/ingredient/{code}/regulations` | GET | Get country-specific regulations | PRO+ (BASIC: market count) |
 
@@ -255,7 +262,7 @@ curl "https://k-beauty-cosmetic-ingredients.p.rapidapi.com/v1/ingredient/9/regul
 |-----------|-------------|---------|
 | `q` or `query` | Search query (min 2 chars) | `q=retinol` |
 | `field` | Search field for `/search` | `field=inci`, `field=kr`, `field=cas`, `field=all` |
-| `s` | Regulatory status for `/status` | `s=Prohibited`, `s=Restricted` |
+| `s` | Status across all 10 markets for `/status` | `s=Prohibited`, `s=Restricted`, `s=Restricted / Prohibited`, `s=Not Listed` |
 | `country` | Country filter for `/regulations` | `country=EU`, `country=한국` |
 | `page` | Page number for pagination | `page=1` |
 
@@ -301,7 +308,7 @@ Explore ingredient options filtered by regulatory status across countries. Find 
 | Metric | Value (as of January 2027) |
 |--------|-------|
 | Total Ingredients | 21,692 |
-| Regulation Records | 31,000+ |
+| Regulation Records | 31,000+ (about 6,900 linked to an ingredient) |
 | Countries Covered | 10 |
 | Prohibited Ingredients | 116 |
 | Restricted Ingredients | 927 |

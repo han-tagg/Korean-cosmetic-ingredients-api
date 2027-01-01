@@ -22,7 +22,7 @@
                 "name": "What cosmetic ingredients are banned in Korea?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Korea's MFDS (Ministry of Food and Drug Safety) keeps a list of ingredients that cannot be used in cosmetics (Annex 1 of its Regulation on Safety Standards for Cosmetics). These include substances classified as dangerous or insufficiently tested for cosmetic use. The full list can be queried via the K-Beauty Cosmetic Ingredients API using the /v1/ingredient/status?s=Prohibited endpoint."
+                    "text": "Korea's MFDS (Ministry of Food and Drug Safety) keeps a list of ingredients that cannot be used in cosmetics (Annex 1 of its Regulation on Safety Standards for Cosmetics). The list has more than 1,000 entries. To check one ingredient, call /v1/ingredient/{code}/regulations?country=KR on the PRO plan or above. In the response, regulate_type 금지 means prohibited in Korea and 제한 means restricted. The regulation_status field is not a Korean ban list, because it combines the entries of all 10 markets."
                 }
             },
             {
@@ -30,7 +30,7 @@
                 "name": "How do I check if an ingredient is allowed in Korean cosmetics?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "You can search by INCI name, CAS number, or Korean name using the K-Beauty Cosmetic Ingredients API. Each ingredient returns a regulation_status field showing whether it is Prohibited, Restricted, or Not Listed. For restricted ingredients, concentration limits and product-type conditions are also provided."
+                    "text": "Search by INCI name, CAS number, or Korean name using the API. Take the code from the search result and call /v1/ingredient/{code}/regulations?country=KR (PRO and above). If Korea has an entry, regulate_type shows 금지 (prohibited) or 제한 (restricted), and the ULTRA plan adds concentration limits and product conditions. The regulation_status field in search results covers all 10 markets, so Prohibited there does not always mean banned in Korea. For preservatives, colorants and UV filters, Korea allows only the ones on its lists."
                 }
             },
             {
@@ -46,7 +46,7 @@
                 "name": "How do Korean cosmetic regulations compare to EU?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Korea and the EU share a similar regulatory framework but differ significantly in specific ingredient decisions. Korea has stricter age restrictions for some ingredients — for example, Salicylic Acid is prohibited for children under 13 in Korea versus under 3 in the EU. Some ingredients like Isobutylparaben are banned in the EU but allowed in Korea at 0.4%. See our detailed comparison page for more."
+                    "text": "Korea and the EU share a similar regulatory framework but differ in specific ingredient decisions. Korea's age rule for salicylic acid is wider. It is not allowed in products labelled for children aged 13 or younger (except shampoo), while the EU limit is under 3. Some ingredients like Isobutylparaben are banned in the EU but allowed in Korea. See our detailed comparison."
                 }
             },
             {
@@ -54,7 +54,7 @@
                 "name": "What is an INCI name and how do I search by it?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "INCI (International Nomenclature of Cosmetic Ingredients) is the standardized naming system for cosmetic ingredients used worldwide. For example, 'Retinol' is the INCI name for Vitamin A. You can search the K-Beauty API by INCI name using GET /v1/ingredient/inci?q=retinol, which returns the ingredient's Korean name, CAS number, regulatory status, and more. One CAS number can cover several INCI names, as explained in One CAS Number Is Not One Cosmetic Ingredient."
+                    "text": "INCI (International Nomenclature of Cosmetic Ingredients) is the standardized naming system used worldwide. For example, \"Retinol\" is the INCI name for Vitamin A. Search the API using GET /v1/ingredient/inci?q=retinol. One CAS number can cover several INCI names, as explained in One CAS Number Is Not One Cosmetic Ingredient."
                 }
             },
             {
@@ -62,7 +62,7 @@
                 "name": "Are Korean cosmetic regulations stricter than EU?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It depends on the ingredient. Korea is stricter for some — Salicylic Acid has an under-13 age restriction (EU: under 3). Korea is more permissive for others — Isobutylparaben is allowed at 0.4% (EU: banned entirely). Neither system is universally stricter; they made different decisions based on the same safety data. This is why multi-country compliance checking is essential for brands selling internationally."
+                    "text": "It depends on the ingredient. Korea is stricter for some. Salicylic acid is not allowed in products labelled for children aged 13 or younger, while the EU limit is under 3. Korea is more permissive for others — Isobutylparaben is allowed at 0.4% (EU: banned entirely). Neither system is universally stricter. This is why multi-country compliance checking matters."
                 }
             },
             {
@@ -70,7 +70,7 @@
                 "name": "How often do Korean cosmetic regulations change?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "MFDS amends Korea's cosmetic safety standards several times a year, but the restriction data it compiles is updated on a separate schedule and can lag behind. We check the MFDS data for changes every day and merge them automatically. Each week we also watch the official Korean, EU and US sources for new rules, and add corrections from the legal texts when the MFDS data has not caught up. The /v1/stats endpoint shows, for each market, whether corrections are included and when it was last checked against the official texts. Ingredient records reflect the MFDS and CosIng data as of November 2026 and are not updated automatically."
+                    "text": "MFDS amends Korea's cosmetic safety standards once or twice a year, but the restriction data it compiles is updated on a separate schedule and can lag behind. We check the MFDS data for changes every day and merge them automatically. Each week we also watch the official Korean, EU and US sources for new rules, and add corrections from the legal texts when the MFDS data has not caught up. The /v1/stats endpoint shows, for each market, whether corrections are included and when it was last checked against the official texts. Ingredient records reflect the MFDS and CosIng data as of November 2026 and are not updated automatically."
                 }
             },
             {
@@ -78,7 +78,7 @@
                 "name": "What concentration limits apply to retinol in Korea?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Retinol (INCI: Retinol, CAS: 11103-57-4) is classified as Restricted in Korea. It is regulated as a functional cosmetic active ingredient. Specific concentration limits depend on the product type and functional cosmetic category. The full regulatory details can be queried via the API using the ingredient code."
+                    "text": "Korea's cosmetic safety standards have no concentration limit for retinol, and the API has no Korean entry for it. Its Restricted status comes from the EU, Canada and Taiwan. Products sold in Korea for wrinkle improvement are functional cosmetics and need an MFDS review or report. MFDS lists retinol at 2,500 IU/g as a content that needs less supporting data."
                 }
             },
             {
@@ -86,7 +86,7 @@
                 "name": "How many countries does the API cover?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The K-Beauty Cosmetic Ingredients API covers regulatory data from 10 countries and regions: Korea, EU, China, Japan, ASEAN, Canada, Brazil, Argentina, Taiwan, and USA. The database contains more than 31,000 regulation records across these markets, allowing you to compare how the same ingredient is regulated in different countries with a single API call."
+                    "text": "The API covers 10 countries and regions: Korea, EU, China, Japan, ASEAN, Canada, Brazil, Argentina, Taiwan, and USA. The database contains more than 31,000 regulation records, allowing you to compare how the same ingredient is regulated across markets with a single call. About 6,900 of these records belong to ingredients in the dictionary and can be looked up by ingredient. Most of the rest are bans on substances that are not in the ingredient dictionary, such as asbestos. See the country-by-country breakdown."
                 }
             }
         ]
@@ -126,12 +126,12 @@
 
 <div class="faq-item">
     <h2>What cosmetic ingredients are banned in Korea?</h2>
-    <p>Korea's MFDS (Ministry of Food and Drug Safety) keeps a list of ingredients that cannot be used in cosmetics (Annex 1 of its Regulation on Safety Standards for Cosmetics). These include substances classified as dangerous or insufficiently tested for cosmetic use. The full list can be queried via the API using <code>/v1/ingredient/status?s=Prohibited</code>.</p>
+    <p>Korea's MFDS (Ministry of Food and Drug Safety) keeps a list of ingredients that cannot be used in cosmetics (Annex 1 of its Regulation on Safety Standards for Cosmetics). The list has more than 1,000 entries. To check one ingredient, call <code>/v1/ingredient/{code}/regulations?country=KR</code> on the PRO plan or above. In the response, <code>regulate_type</code> 금지 means prohibited in Korea and 제한 means restricted. The <code>regulation_status</code> field is not a Korean ban list, because it combines the entries of all 10 markets.</p>
 </div>
 
 <div class="faq-item">
     <h2>How do I check if an ingredient is allowed in Korean cosmetics?</h2>
-    <p>Search by INCI name, CAS number, or Korean name using the API. Each ingredient returns a <code>regulation_status</code> field showing whether it is Prohibited, Restricted, or Not Listed. For restricted ingredients, concentration limits and product-type conditions are also provided.</p>
+    <p>Search by INCI name, CAS number, or Korean name using the API. Take the code from the search result and call <code>/v1/ingredient/{code}/regulations?country=KR</code> (PRO and above). If Korea has an entry, <code>regulate_type</code> shows 금지 (prohibited) or 제한 (restricted), and the ULTRA plan adds concentration limits and product conditions. The <code>regulation_status</code> field in search results covers all 10 markets, so Prohibited there does not always mean banned in Korea. For preservatives, colorants and UV filters, Korea allows only the ones on its lists.</p>
 </div>
 
 <div class="faq-item">
@@ -141,7 +141,7 @@
 
 <div class="faq-item">
     <h2>How do Korean cosmetic regulations compare to EU?</h2>
-    <p>Korea and the EU share a similar regulatory framework but differ in specific ingredient decisions. Korea has stricter age restrictions for some ingredients — <a href="./regulations/salicylic-acid.html">Salicylic Acid</a> is prohibited for children under 13 in Korea versus under 3 in the EU. Some ingredients like <a href="./regulations/parabens.html">Isobutylparaben</a> are banned in the EU but allowed in Korea. See our <a href="./k-beauty-regulations-vs-eu-cosmetics.html">detailed comparison</a>.</p>
+    <p>Korea and the EU share a similar regulatory framework but differ in specific ingredient decisions. Korea's age rule for <a href="./regulations/salicylic-acid.html">salicylic acid</a> is wider. It is not allowed in products labelled for children aged 13 or younger (except shampoo), while the EU limit is under 3. Some ingredients like <a href="./regulations/parabens.html">Isobutylparaben</a> are banned in the EU but allowed in Korea. See our <a href="./k-beauty-regulations-vs-eu-cosmetics.html">detailed comparison</a>.</p>
 </div>
 
 <div class="faq-item">
@@ -151,22 +151,22 @@
 
 <div class="faq-item">
     <h2>Are Korean cosmetic regulations stricter than EU?</h2>
-    <p>It depends on the ingredient. Korea is stricter for some — <a href="./regulations/salicylic-acid.html">Salicylic Acid</a> has an under-13 age restriction (EU: under 3). Korea is more permissive for others — <a href="./regulations/parabens.html">Isobutylparaben</a> is allowed at 0.4% (EU: banned entirely). Neither system is universally stricter. This is why multi-country compliance checking matters.</p>
+    <p>It depends on the ingredient. Korea is stricter for some. <a href="./regulations/salicylic-acid.html">Salicylic acid</a> is not allowed in products labelled for children aged 13 or younger, while the EU limit is under 3. Korea is more permissive for others — <a href="./regulations/parabens.html">Isobutylparaben</a> is allowed at 0.4% (EU: banned entirely). Neither system is universally stricter. This is why multi-country compliance checking matters.</p>
 </div>
 
 <div class="faq-item">
     <h2>How often do Korean cosmetic regulations change?</h2>
-    <p>MFDS amends Korea's cosmetic safety standards several times a year, but the restriction data it compiles is updated on a separate schedule and can lag behind. We check the MFDS data for changes every day and merge them automatically. Each week we also watch the official Korean, EU and US sources for new rules, and add corrections from the legal texts when the MFDS data has not caught up. The /v1/stats endpoint shows, for each market, whether corrections are included and when it was last checked against the official texts. Ingredient records reflect the MFDS and CosIng data as of November 2026 and are not updated automatically.</p>
+    <p>MFDS amends Korea's cosmetic safety standards once or twice a year, but the restriction data it compiles is updated on a separate schedule and can lag behind. We check the MFDS data for changes every day and merge them automatically. Each week we also watch the official Korean, EU and US sources for new rules, and add corrections from the legal texts when the MFDS data has not caught up. The /v1/stats endpoint shows, for each market, whether corrections are included and when it was last checked against the official texts. Ingredient records reflect the MFDS and CosIng data as of November 2026 and are not updated automatically.</p>
 </div>
 
 <div class="faq-item">
     <h2>What concentration limits apply to retinol in Korea?</h2>
-    <p>Retinol (CAS: 11103-57-4) is classified as Restricted in Korea and regulated as a functional cosmetic active ingredient. Specific concentration limits depend on the product type. Query the API for full regulatory details.</p>
+    <p>Korea's cosmetic safety standards have no concentration limit for retinol, and the API has no Korean entry for it. Its Restricted status comes from the EU, Canada and Taiwan. Products sold in Korea for wrinkle improvement are functional cosmetics and need an MFDS review or report. MFDS lists retinol at 2,500 IU/g as a content that needs less supporting data.</p>
 </div>
 
 <div class="faq-item">
     <h2>How many countries does the API cover?</h2>
-    <p>The API covers 10 countries and regions: Korea, EU, China, Japan, ASEAN, Canada, Brazil, Argentina, Taiwan, and USA. The database contains more than 31,000 regulation records, allowing you to compare how the same ingredient is regulated across markets with a single call. See the <a href="./regulations/country-regulations.html">country-by-country breakdown</a>.</p>
+    <p>The API covers 10 countries and regions: Korea, EU, China, Japan, ASEAN, Canada, Brazil, Argentina, Taiwan, and USA. The database contains more than 31,000 regulation records, allowing you to compare how the same ingredient is regulated across markets with a single call. About 6,900 of these records belong to ingredients in the dictionary and can be looked up by ingredient. Most of the rest are bans on substances that are not in the ingredient dictionary, such as asbestos. See the <a href="./regulations/country-regulations.html">country-by-country breakdown</a>.</p>
 </div>
 
 <footer>
